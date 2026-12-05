@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Manhattan</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="icon" type="image/png" href="../assets/icons/manhattan-icon.png">
+</head>
+
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="logo">
+                <img src="../assets/icons/logo.png" alt="MANHATTAN Secure Workspace">
+            </div>
+            <p class="nav-heading">WORKSPACE</p>
+            <nav>
+                <a href="../index.html">Overview</a>
+                <a href="text-encryption.html">Text Encryption/Decryption</a>
+                <a href="image-encryption.html" class="active">Image Encryption/Decryption</a>
+                <a href="audio-encryption.html">Audio Encryption/Decryption</a>
+            </nav>
+            <p class="nav-heading">INFORMATION</p>
+            <nav>
+                <a href="about.html">About Project</a>
+            </nav>
+            <div class="sidebar-footer">
+                <p>PROJECT MANHATTAN</p>
+                <small>Version 10.21</small>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <p>PROJECT / IMAGE ENCRYPTION/DECRYPTION</p>
+                </div>
+                <div class="system-status"><span class="status-dot"></span>SYSTEM ONLINE</div>
+            </header>
+
+            <section class="welcome">
+                <p class="subtitle">ENCRYPTION CONTROL CENTER</p>
+                <h1>Image Encryption/Decryption</h1>
+                <p>Hide secret messages inside pictures using LSB steganography.</p>
+            </section>
+
+            <section class="text-hero image-hero">
+                <div class="text-hero-content">
+                    <p>PRIVACY STARTS HERE</p>
+                    <h2>Hide Messages.<br>Inside Images.</h2>
+                    <span>Upload a file, enter your message and key, and hide it securely.</span>
+                </div>
+                <div class="text-hero-mark" aria-hidden="true">02</div>
+            </section>
+
+            <section class="tools text-tools">
+                <div class="section-heading">
+                    <div>
+                        <p>IMAGE SECURITY</p>
+                        <h2>Encryption/Decryption Workspace</h2>
+                    </div>
+                    <span>02 OPERATIONS AVAILABLE</span>
+                </div>
+
+                <div class="text-panel-grid">
+                    <!-- ENCRYPT -->
+                    <section class="tool-card text-panel image-panel">
+                        <div class="text-card-topline">
+                            <h3>01 / ENCRYPTION</h3><span class="operation-icon">↗</span>
+                        </div>
+                        <h2>Encrypt Message</h2>
+                        <p class="panel-description">Hide an XOR-encrypted message inside your image file.</p>
+
+                        <div class="text-field">
+                            <label>Upload Image</label>
+                            <div class="upload-row">
+                                <label class="upload-btn" for="encFile">Choose Image File</label>
+                                <input type="file" id="encFile" accept="image/*">
+                                <span class="file-name" id="encName">No file chosen</span>
+                            </div>
+                            <div class="upload-preview" id="encPreview">Image preview will appear here</div>
+                            <p class="field-hint" id="encCap">Upload any image (PNG or JPG). The result is saved as a
+                                PNG.</p>
+                        </div>
+                        <div class="text-field">
+                            <label for="encText">Original Text</label>
+                            <textarea id="encText" rows="5"
+                                placeholder="Enter the message you want to encrypt..."></textarea>
+                        </div>
+                        <div class="text-field">
+                            <label for="encKey">Secret Key</label>
+                            <input id="encKey" type="text" placeholder="Enter your encryption key" autocomplete="off">
+                        </div>
+                        <button class="text-action-button" id="encBtn" type="button">ENCRYPT IMAGE
+                            <span>→</span></button>
+                        <p class="status" id="encStatus" aria-live="polite"></p>
+
+                        <div class="text-result">
+                            <div class="result-title"><label>Encrypted Image</label><span>OUTPUT</span></div>
+                            <div class="upload-preview" id="encResult">Result will appear here...</div>
+                            <a class="file-download" id="encDownload" hidden>Download Image</a>
+                        </div>
+                    </section>
+
+                    <!-- DECRYPT -->
+                    <section class="tool-card text-panel image-panel">
+                        <div class="text-card-topline">
+                            <h3>02 / DECRYPTION</h3><span class="operation-icon decrypt-mark">↙</span>
+                        </div>
+                        <h2>Decrypt Message</h2>
+                        <p class="panel-description">Reveal the hidden message using the matching secret key.</p>
+
+                        <div class="text-field">
+                            <label>Upload Encrypted Image</label>
+                            <div class="upload-row">
+                                <label class="upload-btn" for="decFile">Choose Image File</label>
+                                <input type="file" id="decFile" accept="image/png,image/*">
+                                <span class="file-name" id="decName">No file chosen</span>
+                            </div>
+                            <div class="upload-preview" id="decPreview">Image preview will appear here</div>
+                            <p class="field-hint">Upload the PNG created by this tool.</p>
+                        </div>
+                        <div class="text-field">
+                            <label for="decKey">Secret Key</label>
+                            <input id="decKey" type="text" placeholder="Enter the original key" autocomplete="off">
+                        </div>
+                        <button class="text-action-button decrypt-action" id="decBtn" type="button">DECRYPT IMAGE
+                            <span>→</span></button>
+                        <p class="status" id="decStatus" aria-live="polite"></p>
+
+                        <div class="text-result">
+                            <div class="result-title"><label for="decResult">Decryption
+                                    Result</label><span>OUTPUT</span></div>
+                            <textarea id="decResult" rows="4" placeholder="Original text will appear here..."
+                                readonly></textarea>
+                            <button class="result-copy" id="decCopy" type="button">Copy Result</button>
+                        </div>
+                    </section>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script>initImagePage();</script>
+</body>
+
+</html>

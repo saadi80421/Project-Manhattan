@@ -1,0 +1,1774 @@
+/* =====================================
+   PROJECT MANHATTAN
+   DARK CYBERSECURITY THEME
+===================================== */
+
+
+/* 1. GLOBAL SETTINGS */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+    --background: #090d16;
+    --sidebar: #0c1220;
+    --card: #111a2b;
+    --card-hover: #17243a;
+
+    --primary: #62a8ff;
+    --cyan: #56e0d0;
+
+    --text: #edf3ff;
+    --muted: #8998b2;
+
+    --border: rgba(157, 178, 211, 0.12);
+}
+
+.logo img {
+    width: 100%;
+    max-width: 220px;
+    height: auto;
+    display: block;
+    object-fit: contain;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+body {
+    background-color: #090d16;
+
+    background-image:
+        linear-gradient(rgba(5, 10, 20, 0.88),
+            rgba(5, 10, 20, 0.94)),
+        url("../assets/images/background02.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+}
+
+/* =====================================================
+   PROJECT MANHATTAN - TEXT ENCRYPTION PAGE ADDITIONS
+   Paste this section at the VERY END of your existing
+   css/style.css. Do not create or link another CSS file.
+===================================================== */
+
+.text-hero {
+    min-height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    position: relative;
+    overflow: hidden;
+    margin: 0 5%;
+    padding: 32px 5%;
+    border: 1px solid #29405c;
+    border-radius: 32px;
+    background: radial-gradient(circle at 82% 50%, #1a3c5b, transparent 42%), linear-gradient(110deg, #14243a, #101a2c);
+}
+
+.text-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: linear-gradient(rgba(133, 177, 219, .07) 1px, transparent 1px), linear-gradient(90deg, rgba(133, 177, 219, .07) 1px, transparent 1px);
+    background-size: 35px 35px;
+}
+
+/* Text encryption Styling */
+.text-hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 520px;
+}
+
+.text-hero-content p {
+    margin-bottom: 12px;
+    color: var(--cyan);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.text-hero-content h2 {
+    margin-bottom: 12px;
+    color: var(--text);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(27px, 3vw, 38px);
+    line-height: 1.12;
+    letter-spacing: -1.5px;
+}
+
+.text-hero-content span {
+    color: #a0aec3;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.text-hero-mark {
+    position: relative;
+    z-index: 1;
+    color: rgba(115, 177, 226, .15);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(65px, 10vw, 120px);
+    font-weight: 700;
+}
+
+.text-tools {
+    padding-top: 35px;
+}
+
+.text-panel-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.text-panel {
+    min-width: 0;
+    min-height: auto;
+    padding: 23px;
+    border-radius: 28px;
+}
+
+.text-card-topline {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 17px;
+}
+
+.text-card-topline h3 {
+    margin: 0;
+    color: var(--primary);
+    font-size: 9px;
+    letter-spacing: 1.4px;
+}
+
+.operation-icon {
+    display: grid;
+    place-items: center;
+    width: 35px;
+    height: 35px;
+    color: var(--cyan);
+    background: #183247;
+    border: 1px solid #31516b;
+    border-radius: 11px;
+    font-size: 19px;
+}
+
+.decrypt-mark {
+    color: #8bb9ff;
+}
+
+.text-panel>h2 {
+    margin-bottom: 8px;
+    color: var(--text);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 19px;
+}
+
+.text-panel .panel-description {
+    min-height: 38px;
+    margin-bottom: 20px;
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+.text-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.text-field label,
+.result-title label {
+    color: #dce8f8;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.text-field textarea,
+.text-field input,
+.text-field select,
+.text-result textarea {
+    width: 100%;
+    padding: 12px 13px;
+    color: var(--text);
+    background: #0a1220;
+    border: 1px solid rgba(157, 178, 211, .16);
+    border-radius: 11px;
+    outline: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    line-height: 1.7;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.text-field textarea {
+    min-height: 112px;
+    resize: vertical;
+}
+
+.text-field input,
+.text-field select {
+    min-height: 44px;
+}
+
+.text-field select {
+    color-scheme: dark;
+    cursor: pointer;
+}
+
+.text-field textarea::placeholder,
+.text-field input::placeholder,
+.text-result textarea::placeholder {
+    color: #64758f;
+}
+
+.text-field textarea:focus,
+.text-field input:focus,
+.text-field select:focus,
+.text-result textarea:focus {
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 3px rgba(86, 224, 208, .08);
+}
+
+.text-action-button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 45px;
+    margin-top: 3px;
+    padding: 0 15px;
+    color: #06131d;
+    background: linear-gradient(100deg, #56e0d0, #62a8ff);
+    border: 0;
+    border-radius: 11px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.text-action-button span {
+    font-size: 17px;
+}
+
+.text-action-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(86, 224, 208, .16);
+}
+
+.decrypt-action {
+    background: linear-gradient(100deg, #62a8ff, #8b9dff);
+}
+
+.text-result {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+}
+
+.result-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 9px;
+}
+
+.result-title span {
+    color: #7185a3;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+}
+
+.text-result textarea {
+    min-height: 95px;
+    resize: vertical;
+    border-color: rgba(86, 224, 208, .18);
+}
+
+.result-copy {
+    display: block;
+    margin: 9px 0 0 auto;
+    padding: 8px 12px;
+    color: #9bcfff;
+    background: #14263a;
+    border: 1px solid #29435f;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.result-copy:hover {
+    color: var(--cyan);
+    border-color: var(--cyan);
+}
+
+.text-feedback {
+    min-height: 15px;
+    margin-top: 10px;
+    color: var(--cyan);
+    font-size: 9px;
+    line-height: 1.6;
+}
+
+.text-page-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin: 0 5%;
+    padding: 22px 0;
+    border-top: 1px solid var(--border);
+    color: #65748d;
+    font-size: 15px;
+    letter-spacing: 1px;
+}
+
+@media (max-width: 1000px) {
+    .text-panel-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    .text-hero {
+        min-height: 190px;
+        padding: 25px 6%;
+        border-radius: 25px;
+    }
+
+    .text-hero-mark {
+        font-size: 55px;
+    }
+
+    .text-panel {
+        padding: 19px;
+    }
+
+    .text-page-footer {
+        flex-direction: column;
+    }
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+/* 2. MAIN LAYOUT */
+
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+
+/* 3. SIDEBAR */
+
+
+.sidebar {
+    width: 255px;
+    height: 100vh;
+
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 28px 18px;
+
+    /* Sidebar background image */
+    background:
+        linear-gradient(rgba(5, 12, 25, 0.90),
+            rgba(5, 12, 25, 0.96)),
+        url("../assets/images/sidebarpic.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    border-right: 1px solid var(--border);
+}
+
+
+
+/* LOGO */
+
+.logo {
+    padding: 5px 10px 40px;
+}
+
+.logo h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 19px;
+    letter-spacing: 2px;
+
+    color: var(--text);
+}
+
+.logo p {
+    margin-top: 5px;
+
+    font-size: 9px;
+    letter-spacing: 2px;
+
+    color: var(--muted);
+}
+
+
+/* SIDEBAR NAVIGATION */
+
+.nav-heading {
+    margin: 20px 10px 12px;
+
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+
+    color: #3AE0AD;
+}
+
+nav {
+    display: flex;
+    flex-direction: column;
+}
+
+nav a {
+    padding: 14px 12px;
+    margin-bottom: 5px;
+
+    border-radius: 40px;
+
+    color: #94a2bb;
+
+    font-size: 14px;
+
+    transition: 0.2s;
+}
+
+nav a:hover {
+    background: #172238;
+    color: white;
+    border-color: #44E0D0;
+}
+
+nav a.active {
+    background: linear-gradient(90deg,
+            #1a3554,
+            #14233a);
+
+    color: #d9eaff;
+
+    border-left: 3px solid var(--cyan);
+}
+
+
+/* SIDEBAR FOOTER */
+
+.sidebar-footer {
+    margin-top: auto;
+
+    padding: 18px 8px 5px;
+
+    border-top: 1px solid var(--border);
+}
+
+.sidebar-footer p {
+    font-size: 15px;
+    letter-spacing: 1px;
+
+    color: #8b9bb5;
+}
+
+.sidebar-footer small {
+    display: block;
+    margin-top: 7px;
+
+    color: #3AE0AD;
+    font-size: 15px;
+}
+
+
+/* 4. MAIN CONTENT */
+
+.main-content {
+    width: calc(100% - 255px);
+    margin-left: 255px;
+
+    min-height: 100vh;
+}
+
+
+/* TOP HEADER */
+
+.topbar {
+    height: 75px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 5%;
+
+    background: #0b111d;
+    border-bottom: 1px solid var(--border);
+}
+
+.topbar p {
+    color: var(--muted);
+    font-size: 15px;
+    letter-spacing: 1px;
+}
+
+
+/* SYSTEM STATUS */
+
+.system-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 9px 13px;
+
+    border: 1px solid #53DFB4 var(--border);
+    border-radius: 40px;
+
+    color: #a6b6ce;
+    font-size: 15px;
+    letter-spacing: 1px;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+
+    background: #53dfb4;
+    border-radius: 40%;
+
+    box-shadow: 0 0 12px #53dfb4;
+}
+
+
+/* 5. WELCOME SECTION */
+
+.welcome {
+    padding: 45px 5% 25px;
+}
+
+.subtitle {
+    margin-bottom: 12px;
+
+    color: var(--cyan);
+
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.welcome h1 {
+    margin-bottom: 12px;
+
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(28px, 4vw, 42px);
+    letter-spacing: -1.5px;
+}
+
+.welcome>p:last-child {
+    color: var(--muted);
+
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+
+/* 6. HERO SECTION */
+
+.hero {
+    min-height: 290px;
+
+    display: flex;
+    align-items: center;
+
+    margin: 0 5%;
+    padding: 35px 5%;
+
+    position: relative;
+    overflow: hidden;
+
+    border: 1px solid #29405c;
+    border-radius: 40px;
+
+    background:
+        radial-gradient(circle at 80% 50%,
+            #1a3c5b,
+            transparent 40%),
+        linear-gradient(110deg,
+            #14243a,
+            #101a2c);
+}
+
+.hero::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background-image:
+        linear-gradient(rgba(133, 177, 219, 0.08) 1px,
+            transparent 1px),
+        linear-gradient(90deg,
+            rgba(133, 177, 219, 0.08) 1px,
+            transparent 1px);
+
+    background-size: 35px 35px;
+
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+
+    max-width: 480px;
+}
+
+.hero-content>p:first-child {
+    margin-bottom: 15px;
+
+    color: var(--cyan);
+
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.hero-content h2 {
+    margin-bottom: 15px;
+
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(32px, 4vw, 46px);
+    line-height: 1.1;
+    letter-spacing: -2.5px;
+}
+
+.hero-content>p:nth-of-type(2) {
+    max-width: 380px;
+
+    margin-bottom: 22px;
+
+    color: #a0aec3;
+
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+
+.explore-btn:hover {
+    transform: translateY(-3px);
+
+    box-shadow: 0 8px 25px #56e0d04d;
+}
+
+
+/* 7. TOOLS SECTION */
+
+.tools {
+    padding: 40px 5% 20px;
+}
+
+
+/* SECTION HEADING */
+
+.section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+
+    margin-bottom: 20px;
+}
+
+.section-heading p {
+    margin-bottom: 7px;
+
+    color: var(--cyan);
+
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 21px;
+}
+
+.section-heading span {
+    color: var(--muted);
+
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+
+/* TOOL CARDS */
+
+.tool-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 15px;
+}
+
+.tool-card {
+    min-height: 235px;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 20px;
+
+    background: linear-gradient(145deg,
+            #121d2e,
+            #101827);
+
+    border: 1px solid var(--border);
+    border-radius: 40px;
+
+    transition: 0.2s;
+}
+
+.tool-card:hover {
+    transform: translateY(-5px);
+
+    background: var(--card-hover);
+
+    border-color: #3a6488;
+
+    box-shadow: 0 12px 30px #0003;
+}
+
+
+/* CARD TEXT */
+
+.tool-card h3 {
+    margin-bottom: 20px;
+
+    color: var(--primary);
+
+    font-size: 15px;
+    letter-spacing: 1px;
+}
+
+.tool-card h2 {
+    margin-bottom: 10px;
+
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 25px;
+}
+
+.tool-card p {
+    margin-bottom: 15px;
+
+    color: var(--muted);
+
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+.tool-card span {
+    margin-bottom: 18px;
+
+    color: #9db1ca;
+
+    font-size: 12px;
+}
+
+
+/* CARD LINK */
+
+.tool-card a {
+    display: flex;
+    justify-content: space-between;
+
+    margin-top: auto;
+    padding-top: 13px;
+
+    border-top: 1px solid var(--border);
+
+    color: #83c4ff;
+
+    font-size: 10px;
+    font-weight: 600;
+
+    transition: 0.3s;
+}
+
+.tool-card a:hover {
+    color: var(--cyan);
+}
+
+
+/* 8. FOOTER */
+
+footer {
+    display: flex;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    padding: 25px 5%;
+
+    border-top: 1px solid var(--border);
+
+    color: #65748d;
+
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+
+/* 9. RESPONSIVE DESIGN */
+
+@media (max-width: 1000px) {
+
+    .sidebar {
+        width: 220px;
+    }
+
+    .main-content {
+        width: calc(100% - 220px);
+        margin-left: 220px;
+    }
+
+    .tool-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+@media (max-width: 700px) {
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+
+        position: relative;
+    }
+
+    .container {
+        flex-direction: column;
+    }
+
+    .main-content {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .tool-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        min-height: 260px;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    footer {
+        flex-direction: column;
+    }
+}
+
+/* ==========================================
+   TEXT ENCRYPTION - FINAL STYLE CORRECTIONS
+   Keep this section at the VERY END of CSS
+========================================== */
+
+/* Match Home page banner dimensions */
+.text-hero {
+    min-height: 290px;
+    margin: 0 5%;
+    padding: 35px 5%;
+    border-radius: 40px;
+}
+
+/* Match Home page section spacing */
+.text-tools {
+    padding: 40px 5% 20px;
+}
+
+/* Keep two cards aligned */
+.text-panel-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+/* Preserve original Home card appearance */
+.text-panel {
+    min-width: 0;
+    min-height: auto;
+    display: flex;
+    flex-direction: column;
+    padding: 23px;
+    background: linear-gradient(145deg, #121d2e, #101827);
+    border: 1px solid var(--border);
+    border-radius: 40px;
+    transition: 0.3s;
+}
+
+.text-panel:hover {
+    background: var(--card-hover);
+    border-color: #3a6488;
+}
+
+/* Text card headings */
+.text-panel .text-card-topline h3 {
+    margin: 0;
+    color: var(--primary);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.text-panel>h2 {
+    margin-bottom: 10px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 19px;
+}
+
+/* Description */
+.text-panel .panel-description {
+    min-height: 38px;
+    margin-bottom: 20px;
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+/* Prevent generic tool-card span rules affecting icons */
+.text-panel .operation-icon {
+    margin: 0;
+    font-size: 19px;
+    color: var(--cyan);
+}
+
+.text-panel .decrypt-mark {
+    color: #8bb9ff;
+}
+
+/* Input fields */
+.text-panel .text-field label,
+.text-panel .result-title label {
+    font-size: 10px;
+    color: #dce8f8;
+}
+
+.text-panel .text-field textarea,
+.text-panel .text-field input,
+.text-panel .text-field select,
+.text-panel .text-result textarea {
+    font-size: 11px;
+}
+
+/* Footer */
+.text-page-footer {
+    margin: 0 5%;
+    padding: 25px 0;
+}
+
+/* Responsive */
+@media (max-width: 1000px) {
+    .text-panel-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    .text-hero {
+        min-height: 260px;
+        border-radius: 25px;
+    }
+
+    .text-panel {
+        padding: 19px;
+    }
+
+    .text-page-footer {
+        flex-direction: column;
+    }
+}
+
+/* ==========================================
+   PROJECT MANHATTAN - PAGE HERO BACKGROUNDS
+========================================== */
+
+/* TEXT ENCRYPTION PAGE */
+.text-hero {
+    background:
+        linear-gradient(90deg,
+            rgba(9, 13, 22, 0.95),
+            rgba(9, 13, 22, 0.65)),
+        url("../assets/images/text-bg.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* IMAGE ENCRYPTION PAGE */
+.image-hero {
+    background:
+        linear-gradient(90deg,
+            rgba(9, 13, 22, 0.95),
+            rgba(9, 13, 22, 0.65)),
+        url("../assets/images/background.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* AUDIO ENCRYPTION PAGE */
+.audio-hero {
+    background:
+        linear-gradient(90deg,
+            rgba(9, 13, 22, 0.95),
+            rgba(9, 13, 22, 0.65)),
+        url("../assets/images/sidebarpic.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+
+
+/* INLINE FORM VALIDATION */
+
+.field-error {
+    display: block;
+    color: #ff5c70;
+    font-size: 11px;
+    margin-top: 6px;
+    min-height: 15px;
+}
+
+.input-error {
+    border: 1px solid #ff5c70 !important;
+    box-shadow: 0 0 7px rgba(255, 92, 112, 0.15);
+}
+
+.text-field textarea:focus.input-error {
+    outline: none;
+}
+
+/* ==========================================
+   IMAGE ENCRYPTION - FORM STYLING
+========================================== */
+
+/* Image panels use the same design as text panels */
+
+.image-panel {
+    min-width: 0;
+    min-height: auto;
+}
+
+/* Input fields */
+
+.image-panel .text-field {
+    margin-bottom: 18px;
+}
+
+.image-panel .text-field textarea,
+.image-panel .text-field input {
+    width: 100%;
+    padding: 13px;
+    background: rgba(9, 13, 22, 0.8);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.image-panel .text-field textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.image-panel .text-field textarea:focus,
+.image-panel .text-field input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 10px rgba(98, 168, 255, 0.1);
+}
+
+/* File upload */
+
+.image-panel input[type="file"] {
+    cursor: pointer;
+}
+
+.image-panel input[type="file"]::file-selector-button {
+    background: #1b2c43;
+    color: var(--primary);
+    border: none;
+    border-radius: 7px;
+    padding: 8px 12px;
+    margin-right: 10px;
+    cursor: pointer;
+}
+
+/* Main action button */
+
+.image-action-btn,
+.copy-image-result {
+    width: 100%;
+    padding: 13px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #367fd1, #347e9b);
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.image-action-btn:hover,
+.copy-image-result:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 18px rgba(86, 224, 208, 0.18);
+}
+
+/* Output area */
+
+.image-output {
+    margin-top: 25px;
+}
+
+.image-output textarea {
+    width: 100%;
+    padding: 13px;
+    background: rgba(9, 13, 22, 0.8);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--cyan);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    resize: vertical;
+}
+
+/* Encrypted image preview */
+
+.image-preview {
+    min-height: 170px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    background: rgba(9, 13, 22, 0.8);
+    border: 1px dashed rgba(98, 168, 255, 0.35);
+    border-radius: 15px;
+    color: var(--muted);
+    font-size: 11px;
+    overflow: hidden;
+}
+
+.image-preview img {
+    max-width: 100%;
+    max-height: 240px;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+/* Download link */
+
+.image-download {
+    display: block;
+    margin-top: 12px;
+    padding: 12px;
+    text-align: center;
+    text-decoration: none;
+    color: var(--cyan);
+    background: rgba(86, 224, 208, 0.08);
+    border: 1px solid rgba(86, 224, 208, 0.25);
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.image-download:hover {
+    background: rgba(86, 224, 208, 0.15);
+}
+
+/* Inline validation */
+
+.image-panel .field-error {
+    display: block;
+    min-height: 15px;
+    margin-top: 6px;
+    color: #ff5c70;
+    font-size: 10px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 1000px) {
+    .image-panel {
+        width: 100%;
+    }
+}
+
+@media (max-width: 700px) {
+    .image-panel {
+        padding: 19px;
+    }
+
+    .image-preview {
+        min-height: 130px;
+    }
+}
+
+/* ==========================================================
+   IMAGE / AUDIO / ABOUT PAGES  (added)
+   Re-uses the text page look: text-hero, text-panel, text-field
+========================================================== */
+
+.text-hero.image-hero,
+.text-hero.audio-hero,
+.text-hero.about-hero {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.text-hero.about-hero {
+    background-image: linear-gradient(90deg, rgba(9, 13, 22, 0.95), rgba(9, 13, 22, 0.65)), url("../assets/images/background02.jpg");
+}
+
+.upload-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.upload-row input[type="file"] {
+    display: none;
+}
+
+.upload-btn {
+    display: inline-block;
+    padding: 10px 16px;
+    color: var(--primary);
+    background: #14263a;
+    border: 1px dashed #3a6488;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.upload-btn:hover {
+    color: var(--cyan);
+    border-color: var(--cyan);
+}
+
+.file-name {
+    max-width: 55%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.upload-preview {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 150px;
+    margin-top: 10px;
+    padding: 12px;
+    background: #0a1220;
+    border: 1px dashed rgba(98, 168, 255, .35);
+    border-radius: 14px;
+    color: #64758f;
+    font-size: 10px;
+    text-align: center;
+    overflow: hidden;
+}
+
+.upload-preview img {
+    max-width: 100%;
+    max-height: 230px;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+.upload-preview audio {
+    width: 100%;
+}
+
+.field-hint {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 9px;
+    line-height: 1.6;
+}
+
+.status {
+    min-height: 15px;
+    margin-top: 10px;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.status.ok {
+    color: var(--cyan);
+}
+
+.status.err {
+    color: #ff5c70;
+}
+
+.file-download {
+    display: block;
+    margin: 10px 0 0 auto;
+    width: fit-content;
+    padding: 9px 14px;
+    color: #06131d;
+    background: linear-gradient(100deg, #56e0d0, #62a8ff);
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .5px;
+    cursor: pointer;
+}
+
+.file-download[hidden] {
+    display: none;
+}
+
+.result-copy {
+    font-size: 11px;
+}
+
+.text-result .upload-preview {
+    margin-top: 0;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.about-card {
+    padding: 26px;
+    background: linear-gradient(145deg, #121d2e, #101827);
+    border: 1px solid var(--border);
+    border-radius: 32px;
+    transition: .3s;
+}
+
+.about-card:hover {
+    background: var(--card-hover);
+    border-color: #3a6488;
+}
+
+.about-card.wide {
+    grid-column: 1 / -1;
+}
+
+.about-card h3 {
+    margin-bottom: 8px;
+    color: var(--primary);
+    font-size: 9px;
+    letter-spacing: 1.4px;
+}
+
+.about-card h2 {
+    margin-bottom: 10px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 19px;
+}
+
+.about-card p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+@media (max-width: 1000px) {
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* TEXT ENCRYPTION FEEDBACK */
+
+.text-feedback {
+    min-height: 18px;
+    margin-top: 12px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.text-feedback.success {
+    color: #42e69a;
+}
+
+.text-feedback.error {
+    color: #ff6478;
+}
+
+.text-panel .input-error {
+    border: 1px solid #ff6478 !important;
+    box-shadow: 0 0 8px rgba(255, 100, 120, 0.18);
+}
+
+/* INLINE TEXT FIELD VALIDATION */
+
+.field-error {
+    display: block;
+    color: #ff6478;
+    font-size: 11px;
+    margin-top: 6px;
+    min-height: 15px;
+}
+
+.text-panel .input-error {
+    border: 1px solid #ff6478 !important;
+    box-shadow: 0 0 8px rgba(255, 100, 120, 0.18);
+}
+
+
+/* =====================================================
+   PROJECT MANHATTAN
+   HCI / UI / UX TYPOGRAPHY IMPROVEMENTS
+   Applies to the four inner pages
+   Keeps Home Page typography unchanged
+===================================================== */
+
+
+/* 1. INNER PAGE HERO */
+
+.text-hero {
+    min-height: 290px;
+    padding: 40px 5%;
+}
+
+.text-hero-content {
+    max-width: 650px;
+}
+
+.text-hero-content p {
+    font-size: 14px;
+    margin-bottom: 14px;
+    letter-spacing: 2px;
+}
+
+.text-hero-content h2 {
+    font-size: clamp(34px, 3.5vw, 44px);
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
+
+.text-hero-content span {
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+
+/* 2. SECTION HEADINGS */
+
+.text-tools .section-heading p {
+    font-size: 13px;
+    margin-bottom: 9px;
+}
+
+.text-tools .section-heading h2 {
+    font-size: 25px;
+    line-height: 1.3;
+}
+
+.text-tools .section-heading span {
+    font-size: 12px;
+}
+
+
+/* 3. PANEL HEADINGS */
+
+.text-panel {
+    padding: 27px;
+}
+
+.text-panel .text-card-topline h3 {
+    font-size: 12px;
+    letter-spacing: 1.3px;
+}
+
+.text-panel>h2 {
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.text-panel .panel-description {
+    font-size: 15px;
+    line-height: 1.7;
+    min-height: 52px;
+    margin-bottom: 23px;
+}
+
+
+/* 4. FORM LABELS */
+
+.text-panel .text-field label,
+.text-panel .result-title label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+/* 5. INPUT FIELDS */
+
+.text-panel .text-field textarea,
+.text-panel .text-field input,
+.text-panel .text-field select,
+.text-panel .text-result textarea {
+    font-size: 14px;
+    line-height: 1.7;
+    padding: 14px 15px;
+}
+
+.text-panel .text-field textarea {
+    min-height: 125px;
+}
+
+.text-panel .text-field input,
+.text-panel .text-field select {
+    min-height: 48px;
+}
+
+
+/* 6. PLACEHOLDER TEXT */
+
+.text-panel textarea::placeholder,
+.text-panel input::placeholder {
+    font-size: 13px;
+    opacity: 0.85;
+}
+
+
+/* 7. ACTION BUTTONS */
+
+.text-panel .text-action-button {
+    min-height: 52px;
+    font-size: 14px;
+    padding: 0 18px;
+}
+
+.text-panel .text-action-button span {
+    font-size: 20px;
+}
+
+
+/* 8. RESULT SECTION */
+
+.text-panel .result-title span {
+    font-size: 11px;
+}
+
+.text-panel .text-result textarea {
+    min-height: 110px;
+}
+
+.text-panel .result-copy {
+    font-size: 13px;
+    padding: 10px 15px;
+}
+
+
+/* 9. VALIDATION AND STATUS MESSAGES */
+
+.text-panel .field-error {
+    font-size: 13px;
+    line-height: 1.5;
+    min-height: 18px;
+}
+
+.text-panel .text-feedback {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* 10. IMAGE AND AUDIO PAGE ELEMENTS */
+
+.image-panel .text-field textarea,
+.image-panel .text-field input {
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.upload-btn {
+    font-size: 13px;
+    padding: 12px 17px;
+}
+
+.file-name {
+    font-size: 13px;
+}
+
+.upload-preview {
+    font-size: 13px;
+}
+
+.field-hint {
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.status {
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.file-download,
+.image-download {
+    font-size: 13px;
+    padding: 12px 16px;
+}
+
+.image-action-btn,
+.copy-image-result {
+    font-size: 14px;
+    padding: 15px;
+}
+
+
+/* 11. ABOUT PAGE */
+
+.about-card {
+    padding: 30px;
+}
+
+.about-card h3 {
+    font-size: 12px;
+    letter-spacing: 1.3px;
+}
+
+.about-card h2 {
+    font-size: 25px;
+    line-height: 1.3;
+}
+
+.about-card p {
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+
+/* 12. FOOTER READABILITY */
+
+.text-page-footer {
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+
+/* 13. ACCESSIBILITY: KEYBOARD FOCUS */
+
+.text-panel button:focus-visible,
+.text-panel input:focus-visible,
+.text-panel textarea:focus-visible,
+.text-panel select:focus-visible,
+.upload-btn:focus-visible,
+.about-card a:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 3px;
+}
+
+
+/* 14. RESPONSIVE TYPOGRAPHY */
+
+@media (max-width: 700px) {
+
+    .text-hero {
+        min-height: 240px;
+        padding: 28px 6%;
+    }
+
+    .text-hero-content h2 {
+        font-size: 32px;
+    }
+
+    .text-hero-content span {
+        font-size: 14px;
+    }
+
+    .text-tools .section-heading h2 {
+        font-size: 22px;
+    }
+
+    .text-panel {
+        padding: 21px;
+    }
+
+    .text-panel>h2 {
+        font-size: 22px;
+    }
+
+    .text-panel .panel-description {
+        font-size: 14px;
+    }
+
+    .about-card {
+        padding: 22px;
+    }
+
+    .about-card h2 {
+        font-size: 22px;
+    }
+
+    .about-card p {
+        font-size: 14px;
+    }
+}

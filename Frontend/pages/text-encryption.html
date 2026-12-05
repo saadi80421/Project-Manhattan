@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Manhattan</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="icon" type="image/png" href="../assets/icons/manhattan-icon.png">
+</head>
+
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="logo">
+                <img src="../assets/icons/logo.png" alt="MANHATTAN Secure Workspace">
+            </div>
+            <p class="nav-heading">WORKSPACE</p>
+            <nav>
+                <a href="../index.html">Overview</a>
+                <a href="text-encryption.html" class="active">Text Encryption/Decryption</a>
+                <a href="image-encryption.html">Image Encryption/Decryption</a>
+                <a href="audio-encryption.html">Audio Encryption/Decryption</a>
+            </nav>
+            <p class="nav-heading">INFORMATION</p>
+            <nav><a href="about.html">About Project</a></nav>
+            <div class="sidebar-footer">
+                <p>PROJECT MANHATTAN</p><small>Version 10.21</small>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <p>PROJECT / TEXT ENCRYPTION/DECRYPTION</p>
+                </div>
+                <div class="system-status"><span class="status-dot"></span>SYSTEM ONLINE</div>
+            </header>
+
+            <section class="welcome">
+                <p class="subtitle">ENCRYPTION CONTROL CENTER</p>
+                <h1>Text Encryption/Decryption</h1>
+                <p>Protect your messages with classical cipher algorithms.</p>
+            </section>
+
+            <section class="text-hero">
+                <div class="text-hero-content">
+                    <p>PRIVACY STARTS HERE</p>
+                    <h2>Your Message.<br>Your Security.</h2>
+                    <span>Choose a cipher, enter your key, and securely transform your text.</span>
+                </div>
+                <div class="text-hero-mark" aria-hidden="true">01</div>
+            </section>
+
+            <section class="tools text-tools">
+                <div class="section-heading">
+                    <div>
+                        <p>TEXT SECURITY</p>
+                        <h2>Encryption/Decryption Workspace</h2>
+                    </div>
+                    <span>02 OPERATIONS AVAILABLE</span>
+                </div>
+
+                <div class="text-panel-grid">
+                    <section class="tool-card text-panel">
+                        <div class="text-card-topline">
+                            <h3>01 / ENCRYPTION</h3><span class="operation-icon">↗</span>
+                        </div>
+                        <h2>Encrypt Message</h2>
+                        <p class="panel-description">Convert your readable message into encrypted text using a cipher
+                            method.</p>
+                        <form id="encrypt-form" novalidate>
+                            <div class="text-field">
+                                <label for="plain-text">Original Text</label>
+                                <textarea id="plain-text" name="plainText" rows="5"
+                                    placeholder="Enter the message you want to encrypt..." required></textarea>
+                                <small class="field-error" id="plain-text-error"></small>
+
+                            </div>
+                            <div class="text-field">
+                                <label for="encrypt-key">Secret Key</label>
+                                <input id="encrypt-key" name="key" type="text" placeholder="Enter your encryption key"
+                                    required>
+                                <small class="field-error" id="encrypt-key-error"></small>
+                            </div>
+                            <div class="text-field">
+                                <label for="encrypt-method">Choose Cipher Method</label>
+                                <select id="encrypt-method" name="method" required>
+                                    <option value="" selected disabled>Select a cipher method</option>
+                                    <option value="caesar">Caesar Cipher</option>
+                                    <option value="vigenere">Vigenere Cipher</option>
+                                    <option value="rail-fence">Rail Fence Cipher</option>
+                                </select>
+                                <small class="field-error" id="encrypt-method-error"></small>
+                            </div>
+                            <button class="text-action-button" type="submit">ENCRYPT TEXT <span>→</span></button>
+                        </form>
+                        <div class="text-result">
+                            <div class="result-title"><label for="encrypted-result">Encryption
+                                    Result</label><span>OUTPUT</span></div>
+                            <textarea id="encrypted-result" rows="4" placeholder="Encrypted text will appear here..."
+                                readonly></textarea>
+                            <button class="result-copy" type="button" data-copy="encrypted-result">Copy Result</button>
+                        </div>
+                        <p class="text-feedback" id="encrypt-feedback" aria-live="polite"></p>
+                    </section>
+
+                    <section class="tool-card text-panel">
+                        <div class="text-card-topline">
+                            <h3>02 / DECRYPTION</h3><span class="operation-icon decrypt-mark">↙</span>
+                        </div>
+                        <h2>Decrypt Message</h2>
+                        <p class="panel-description">Restore your original message using the matching key and cipher
+                            method.</p>
+                        <form id="decrypt-form" novalidate>
+                            <div class="text-field">
+                                <label for="encrypted-text">Encrypted Text</label>
+                                <textarea id="encrypted-text" name="encryptedText" rows="5"
+                                    placeholder="Paste your encrypted message here..." required></textarea>
+                                <small class="field-error" id="encrypted-text-error"></small>
+                            </div>
+                            <div class="text-field">
+                                <label for="decrypt-key">Secret Key</label>
+                                <input id="decrypt-key" name="key" type="text" placeholder="Enter the original key"
+                                    required>
+                                <small class="field-error" id="decrypt-key-error"></small>
+                            </div>
+                            <div class="text-field">
+                                <label for="decrypt-method">Choose Cipher Method</label>
+                                <select id="decrypt-method" name="method" required>
+                                    <option value="" selected disabled>Select a cipher method</option>
+                                    <option value="caesar">Caesar Cipher</option>
+                                    <option value="vigenere">Vigenere Cipher</option>
+                                    <option value="rail-fence">Rail Fence Cipher</option>
+                                </select>
+                                <small class="field-error" id="decrypt-method-error"></small>
+                            </div>
+                            <button class="text-action-button decrypt-action" type="submit">DECRYPT TEXT
+                                <span>→</span></button>
+                        </form>
+                        <div class="text-result">
+                            <div class="result-title"><label for="decrypted-result">Decryption
+                                    Result</label><span>OUTPUT</span></div>
+                            <textarea id="decrypted-result" rows="4" placeholder="Original text will appear here..."
+                                readonly></textarea>
+                            <button class="result-copy" type="button" data-copy="decrypted-result">Copy Result</button>
+                        </div>
+                        <p class="text-feedback" id="decrypt-feedback" aria-live="polite"></p>
+                    </section>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="../js/main.js"></script>
+</body>
+
+</html>
