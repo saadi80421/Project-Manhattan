@@ -1772,3 +1772,60 @@ footer {
         font-size: 14px;
     }
 }
+
+
+/* ==========================================
+   ABOUT PAGE - FINAL TYPOGRAPHY REFINEMENT
+========================================== */
+
+.about-card p {
+    margin-bottom: 15px;
+    color: #aab8ce;
+    font-size: 15px;
+    line-height: 1.85;
+}
+
+.about-card p:last-child {
+    margin-bottom: 0;
+}
+
+.about-card p strong {
+    color: #e6f0ff;
+    font-weight: 700;
+}
+
+.about-card h2 {
+    margin-bottom: 18px;
+    color: var(--text);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 25px;
+    line-height: 1.35;
+}
+
+.about-card h3 {
+    margin-bottom: 12px;
+    color: var(--primary);
+    font-size: 12px;
+    letter-spacing: 1.5px;
+}
+
+/* Team information */
+
+.about-card.wide p strong {
+    color: var(--cyan);
+}
+
+/* Responsive typography */
+
+@media (max-width: 700px) {
+
+    .about-card p {
+        font-size: 14px;
+        line-height: 1.75;
+    }
+
+    .about-card h2 {
+        font-size: 22px;
+    }
+
+}
