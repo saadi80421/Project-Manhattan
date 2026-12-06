@@ -2098,3 +2098,81 @@ footer {
     }
 
 }
+
+
+/* PERSONAL EMAIL CONTACT */
+
+.personal-contact {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 16px;
+    padding: 17px;
+    background: rgba(98, 168, 255, 0.06);
+    border: 1px solid rgba(98, 168, 255, 0.2);
+    border-radius: 15px;
+}
+
+.personal-contact h4 {
+    color: var(--text);
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.personal-contact a {
+    color: var(--cyan);
+    font-size: 13px;
+    word-break: break-word;
+}
+
+.personal-contact a:hover {
+    color: var(--primary);
+    text-decoration: underline;
+}
+
+
+/* CONTACT US EMAIL SECTION */
+
+.contact-us {
+    margin-top: 20px;
+    padding: 20px;
+    background: rgba(98, 168, 255, 0.06);
+    border: 1px solid rgba(98, 168, 255, 0.2);
+    border-radius: 15px;
+}
+
+.contact-us h3 {
+    color: var(--text);
+    font-size: 17px;
+    margin-bottom: 16px;
+}
+
+.contact-email {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.contact-email:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.contact-email span {
+    color: var(--cyan);
+    font-size: 17px;
+}
+
+.contact-email a {
+    color: var(--muted);
+    font-size: 13px;
+    text-decoration: none;
+    word-break: break-word;
+    transition: 0.3s;
+}
+
+.contact-email a:hover {
+    color: var(--cyan);
+}
