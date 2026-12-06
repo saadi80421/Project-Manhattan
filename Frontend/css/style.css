@@ -1829,3 +1829,272 @@ footer {
     }
 
 }
+
+
+
+/* ==========================================
+   PROJECT MANHATTAN
+   CONTACT & FEEDBACK PAGE
+========================================== */
+
+.contact-hero {
+    background:
+        linear-gradient(90deg,
+            rgba(9, 13, 22, 0.95),
+            rgba(9, 13, 22, 0.62)),
+        url("../assets/images/background02.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* MAIN GRID */
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 0.85fr 1.35fr;
+    gap: 18px;
+    align-items: stretch;
+}
+
+/* CONTACT INFORMATION */
+
+.contact-info,
+.feedback-card {
+    padding: 30px;
+}
+
+.contact-info h2,
+.feedback-card h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.contact-info>p,
+.feedback-card>p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+/* CONTACT DETAILS */
+
+.contact-detail {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 17px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.contact-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 43px;
+    height: 43px;
+
+    color: var(--cyan);
+    background: #183247;
+    border: 1px solid #31516b;
+    border-radius: 13px;
+
+    font-size: 21px;
+}
+
+.contact-detail h4 {
+    margin-bottom: 5px;
+    color: var(--text);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+}
+
+.contact-detail p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* CONTACT NOTE */
+
+.contact-note {
+    margin-top: 25px;
+    padding: 20px;
+    background: rgba(86, 224, 208, 0.06);
+    border: 1px solid rgba(86, 224, 208, 0.18);
+    border-radius: 17px;
+}
+
+.contact-note h4 {
+    margin-bottom: 9px;
+    color: var(--cyan);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16px;
+}
+
+.contact-note p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* FEEDBACK FORM */
+
+.contact-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 19px;
+}
+
+.contact-field label {
+    color: #dce8f8;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.contact-field input,
+.contact-field select,
+.contact-field textarea {
+    width: 100%;
+    padding: 14px 15px;
+
+    color: var(--text);
+    background: #0a1220;
+
+    border: 1px solid rgba(157, 178, 211, 0.16);
+    border-radius: 11px;
+
+    outline: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+
+    transition: .25s;
+}
+
+.contact-field input,
+.contact-field select {
+    min-height: 49px;
+}
+
+.contact-field select {
+    color-scheme: dark;
+    cursor: pointer;
+}
+
+.contact-field textarea {
+    min-height: 135px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.contact-field input::placeholder,
+.contact-field textarea::placeholder {
+    color: #64758f;
+}
+
+.contact-field input:focus,
+.contact-field select:focus,
+.contact-field textarea:focus {
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 3px rgba(86, 224, 208, 0.08);
+}
+
+/* SUBMIT BUTTON */
+
+.contact-submit {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    width: 100%;
+    min-height: 53px;
+    padding: 0 19px;
+
+    color: #06131d;
+    background: linear-gradient(100deg, #56e0d0, #62a8ff);
+
+    border: none;
+    border-radius: 11px;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+    transition: .25s;
+}
+
+.contact-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(86, 224, 208, .16);
+}
+
+.submit-arrow {
+    font-size: 22px;
+}
+
+/* FORM STATUS */
+
+.contact-status {
+    min-height: 20px;
+    margin-top: 13px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.contact-status.success {
+    color: var(--cyan);
+}
+
+.contact-status.error {
+    color: #ff6478;
+}
+
+/* ACCESSIBILITY */
+
+.contact-field input:focus-visible,
+.contact-field select:focus-visible,
+.contact-field textarea:focus-visible,
+.contact-submit:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 3px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1000px) {
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .contact-info,
+    .feedback-card {
+        padding: 21px;
+    }
+
+    .contact-info h2,
+    .feedback-card h2 {
+        font-size: 22px;
+    }
+
+    .contact-field input,
+    .contact-field select,
+    .contact-field textarea {
+        font-size: 13px;
+    }
+
+    .contact-submit {
+        font-size: 12px;
+    }
+
+}

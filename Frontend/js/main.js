@@ -677,3 +677,28 @@ function initTextEncryptionPage() {
 // ---------- START TEXT ENCRYPTION PAGE ----------
 
 initTextEncryptionPage();
+
+
+
+const feedbackForm = document.getElementById("feedbackForm");
+const contactStatus = document.getElementById("contactStatus");
+
+feedbackForm.addEventListener("submit", function (event) {
+
+    event.preventDefault();
+
+    contactStatus.className = "contact-status";
+
+    if (!feedbackForm.checkValidity()) {
+
+        feedbackForm.reportValidity();
+
+        return;
+    }
+
+    contactStatus.textContent =
+        "Your form is valid! Backend connection is required to submit and save feedback.";
+
+    contactStatus.classList.add("success");
+
+});
